@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #F2EDEB;
+    --color-text-primary: #221F20;
+    --color-accent-glow: #506EF5;
+    --color-glass: rgba(246, 244, 241, 0.2);
+
+    --font-sans: "Inter", sans-serif;
+    --font-serif: "Playfair Display", serif;
+}
+
+body {
+    background-color: var(--color-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.text-serif {
+    font-family: var(--font-serif);
+}
+
+.vignette-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    box-shadow: inset 0 0 150px rgba(80, 110, 245, 0.15);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
