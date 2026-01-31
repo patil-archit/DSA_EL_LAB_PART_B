@@ -1,0 +1,62 @@
+[
+    {
+        "service": "Prime",
+        "username": "architpatil931@gmail.com",
+        "encrypted_password": "gAAAAABpelIBu7t182Z3muxEWpPje2lkqA9DbV0Wqn2yl2t5KMZrsWegHu03zu5nmyG4rqDNBASVlS2CugEfzBDfMIYdgphZdg==",
+        "created_at": 1769624065.7203,
+        "expiry_at": 1777400065.7203,
+        "strength_score": 74.0,
+        "reuse_count": 1,
+        "status": "Active"
+    },
+    {
+        "service": "Hotstar",
+        "username": "architpatil931@gmail.com",
+        "encrypted_password": "gAAAAABpelTCfFkU5kN9YmZlTsKSA3AOgP10Lxk855gW26p2zO5FYvgYETYlVWPWPBNwEE5Ijb-wo-wjXwWc7_NIROFgbICg2A==",
+        "created_at": 1769624770.164991,
+        "expiry_at": 1777400770.164991,
+        "strength_score": 74.0,
+        "reuse_count": 2,
+        "status": "Active"
+    },
+    {
+        "service": "BUBBA",
+        "username": "architpatil931@gmail.com",
+        "encrypted_password": "gAAAAABpeorSKfikzk2Qk2yIHqldeI8V05KO3PG3QItT1SKDiDCeNNgKLmPhYIpCyPxH_HK-5q5YebrI6JYi9u9aH8WvGVPChA==",
+        "created_at": 1769638611.006217,
+        "expiry_at": 1770070611.006217,
+        "strength_score": 8.0,
+        "reuse_count": 1,
+        "status": "Expiring Soon"
+    },
+    {
+        "service": "Google",
+        "username": "bobby",
+        "encrypted_password": "gAAAAABpepSEU2SJ43mE_245oYoW0aw6KnNcsu05xtalw-do7TqUm-R2qFkZ2cYGnrKjZnIC0Sz2s4nI3m8d-IbMkoix0dNrDA==",
+        "created_at": 1769641092.826373,
+        "expiry_at": 1777417092.826373,
+        "strength_score": 61.0,
+        "reuse_count": 1,
+        "status": "Active"
+    },
+    {
+        "service": "Zoom",
+        "username": "bobby",
+        "encrypted_password": "gAAAAABpepSeDit3DZmhR1EPxOKVKkQ6lFSDS8fa002VHw9RTvHoyU4f5-X3EObrFJtVE6JIxfqxjJbCZd2TLeMf_ndJ9A5ARQ==",
+        "created_at": 1769641118.417984,
+        "expiry_at": 1772405918.417984,
+        "strength_score": 43.0,
+        "reuse_count": 1,
+        "status": "Active"
+    },
+    {
+        "service": "Netflix",
+        "username": "Bobby kumar",
+        "encrypted_password": "gAAAAABpezX_TZiTW1Cn6ikFHtNV6_h7BkQ-TgqCUdgQjjOGFcs5UfR0BewGOEF9LeNRatVQNUUp_9zZmJNJMGkCVjv28M7OMw==",
+        "created_at": 1769682431.7627451,
+        "expiry_at": 1770028031.7627451,
+        "strength_score": 82.0,
+        "reuse_count": 1,
+        "status": "Expiring Soon"
+    }
+]

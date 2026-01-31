@@ -1,14 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useAuth } from '../contexts/AuthContext';
 
 export function VaultPulse() {
+    const { currentUser } = useAuth();
     const [score, setScore] = useState(100);
 
     // Poll for score to update ambient bg
     useEffect(() => {
         const fetchScore = async () => {
             try {
-                const res = await fetch('http://localhost:8000/analysis/report');
+                const uid = currentUser?.uid || "default_user";
+                const res = await fetch('http://localhost:8000/analysis/report', {
+                    headers: { 'X-User-ID': uid }
+                });
                 if (res.ok) {
                     const data = await res.json();
                     setScore(data.global_score);
@@ -21,7 +26,7 @@ export function VaultPulse() {
         fetchScore();
         const interval = setInterval(fetchScore, 5000); // Check every 5s
         return () => clearInterval(interval);
-    }, []);
+    }, [currentUser]);
 
     // Determine state
     let state = 'secure';

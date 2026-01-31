@@ -4,12 +4,18 @@ import { Shield, AlertTriangle, CheckCircle, Clock, Activity, Lock, AlertOctagon
 import { Link } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
 
+import { useAuth } from '../contexts/AuthContext';
+
 export function Profile() {
+    const { currentUser } = useAuth();
     const [report, setReport] = useState(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        fetch('http://localhost:8000/analysis/report')
+        const uid = currentUser?.uid || "default_user";
+        fetch('http://localhost:8000/analysis/report', {
+            headers: { 'X-User-ID': uid }
+        })
             .then(res => res.json())
             .then(data => {
                 setReport(data);
@@ -19,7 +25,7 @@ export function Profile() {
                 console.error(err);
                 setLoading(false);
             });
-    }, []);
+    }, [currentUser]);
 
     if (loading) return (
         <div className="min-h-screen pt-32 flex justify-center text-[#221F20]/60 animate-pulse">

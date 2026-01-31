@@ -2,25 +2,35 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Network, AlertOctagon, ShieldCheck } from 'lucide-react';
 
+import { useAuth } from '../contexts/AuthContext';
+
 export function ImpactGraph({ serviceName }) {
+    const { currentUser } = useAuth();
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         if (!serviceName) return;
 
         const fetchData = async () => {
             setLoading(true);
+            setError(null);
             try {
-                const res = await fetch(`http://localhost:8000/impact/${serviceName}`);
+                const uid = currentUser?.uid || "default_user";
+                const res = await fetch(`http://localhost:8000/impact/${serviceName}`, {
+                    headers: { 'X-User-ID': uid }
+                });
                 if (res.ok) {
                     const json = await res.json();
                     setData(json);
                 } else {
                     setData(null);
+                    setError("Service not found in vault.");
                 }
             } catch (e) {
                 console.error(e);
+                setError("Failed to connect to analysis server.");
             } finally {
                 setLoading(false);
             }
@@ -41,7 +51,14 @@ export function ImpactGraph({ serviceName }) {
         </div>
     );
 
-    if (!data) return null; // Should ideally handle error state
+    if (error) return (
+        <div className="h-64 flex flex-col items-center justify-center text-red-500/60 border-2 border-dashed border-red-500/10 rounded-2xl bg-red-500/5">
+            <AlertOctagon className="w-8 h-8 mb-2 opacity-50" />
+            <p className="text-sm font-semibold">{error}</p>
+        </div>
+    );
+
+    if (!data) return null;
 
     // Combine critical and safe links for visualization logic
     // We want to visualize BOTH

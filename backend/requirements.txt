@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pydantic
+cryptography
+langchain-community
+langchain-core
+langchain-openai
+firebase-admin
